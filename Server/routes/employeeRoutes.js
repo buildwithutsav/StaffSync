@@ -10,11 +10,15 @@ const {
 } = require("../controllers/employeeController");
 
 const authMiddleware = require("../middleware/authMiddleware");
+const authorizeRoles = require("../middleware/roleMiddleware");
 
+// All authenticated users can view employees
 router.get("/", authMiddleware, getEmployees);
-router.post("/", authMiddleware, addEmployee);
 router.get("/:id", authMiddleware, getEmployeeById);
-router.put("/:id", authMiddleware, updateEmployee);
-router.delete("/:id", authMiddleware, deleteEmployee);
+
+// Only HR can manage employee records
+router.post("/", authMiddleware, authorizeRoles("HR"), addEmployee);
+router.put("/:id", authMiddleware, authorizeRoles("HR"), updateEmployee);
+router.delete("/:id", authMiddleware, authorizeRoles("HR"), deleteEmployee);
 
 module.exports = router;

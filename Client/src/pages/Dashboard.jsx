@@ -34,7 +34,7 @@ const modules = [
   },
   {
     title: 'Attendance',
-    description: 'Monitor attendance records',
+    description: 'View attendance records',
     path: '/attendance',
     icon: ClipboardCheck,
     number: '03',
@@ -57,12 +57,17 @@ const modules = [
 
 const Dashboard = () => {
   const { user } = useAuth()
+  const role = user?.role || 'Employee'
+  const isHR = role === 'HR'
+  const isManager = role === 'Manager'
+
   const [stats, setStats] = useState({
     employees: 0,
     pendingLeaves: 0,
     attendance: 0,
     trainings: 0,
   })
+
   const [activity, setActivity] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -72,14 +77,27 @@ const Dashboard = () => {
       setLoading(true)
       setError('')
 
-      const [employeeRes, leaveRes, attendanceRes, trainingRes, announcementRes] =
-        await Promise.all([
-          API.get('/employees'),
-          API.get('/leaves'),
-          API.get('/attendance'),
-          API.get('/trainings'),
-          API.get('/announcements'),
-        ])
+      const leaveEndpoint = isHR || isManager
+        ? '/leaves'
+        : '/leaves/my-leaves'
+
+      const attendanceEndpoint = isHR
+        ? '/attendance'
+        : '/attendance/my-attendance'
+
+      const [
+        employeeRes,
+        leaveRes,
+        attendanceRes,
+        trainingRes,
+        announcementRes,
+      ] = await Promise.all([
+        API.get('/employees'),
+        API.get(leaveEndpoint),
+        API.get(attendanceEndpoint),
+        API.get('/trainings'),
+        API.get('/announcements'),
+      ])
 
       const employees = employeeRes.data.employees || []
       const leaves = leaveRes.data.leaves || []
@@ -89,7 +107,9 @@ const Dashboard = () => {
 
       setStats({
         employees: employees.length,
-        pendingLeaves: leaves.filter((leave) => leave.status === 'Pending').length,
+        pendingLeaves: leaves.filter(
+          (leave) => leave.status === 'Pending'
+        ).length,
         attendance: attendance.length,
         trainings: trainings.length,
       })
@@ -97,7 +117,7 @@ const Dashboard = () => {
       const recentItems = [
         ...leaves.map((item) => ({
           id: item._id,
-          title: 'Leave application submitted',
+          title: 'Leave application',
           detail: item.user?.name || user?.name || 'Employee',
           date: item.createdAt || item.startDate,
           type: 'leave',
@@ -143,7 +163,7 @@ const Dashboard = () => {
 
   useEffect(() => {
     fetchDashboardData()
-  }, [])
+  }, [role])
 
   const firstName = user?.name?.split(' ')[0] || 'there'
 
@@ -155,22 +175,24 @@ const Dashboard = () => {
     })
 
   const statCards = [
+    ...(isHR || isManager
+      ? [{
+          label: 'Total employees',
+          value: stats.employees,
+          icon: Users,
+          note: 'Employee records',
+          className: 'stat-blue',
+        }]
+      : []),
     {
-      label: 'Total employees',
-      value: stats.employees,
-      icon: Users,
-      note: 'Employee records',
-      className: 'stat-blue',
-    },
-    {
-      label: 'Pending leaves',
+      label: isHR || isManager ? 'Pending leaves' : 'My pending leaves',
       value: stats.pendingLeaves,
       icon: CalendarDays,
       note: 'Awaiting a decision',
       className: 'stat-orange',
     },
     {
-      label: 'Attendance records',
+      label: isHR ? 'Attendance records' : 'My attendance records',
       value: stats.attendance,
       icon: ClipboardCheck,
       note: 'Recorded entries',
@@ -185,13 +207,19 @@ const Dashboard = () => {
     },
   ]
 
+  const welcomeMessage = isHR
+    ? 'Manage employees, monitor attendance and oversee HR operations.'
+    : isManager
+      ? 'Review leave applications and help your team grow through training.'
+      : 'Keep track of your attendance, leave requests and learning programs.'
+
   return (
     <div className="dashboard-page">
       <div className="dashboard-page-heading">
         <div>
-          <div className="eyebrow">OVERVIEW</div>
-          <h1>Dashboard</h1>
-          <p>Here is what's happening in your workspace.</p>
+          <div className="eyebrow">{role.toUpperCase()} WORKSPACE</div>
+          <h1>{role} Dashboard</h1>
+          <p>Here is your StaffSync overview.</p>
         </div>
 
         <button
@@ -208,12 +236,13 @@ const Dashboard = () => {
         <div className="welcome-content">
           <span className="welcome-label">YOUR WORKSPACE</span>
           <h2>Good to see you, {firstName}.</h2>
-          <p>
-            Manage your people, track daily operations and stay updated
-            with everything happening at StaffSync.
-          </p>
-          <Link to="/employees" className="welcome-action">
-            Explore employees <ArrowRight size={16} />
+          <p>{welcomeMessage}</p>
+          <Link
+            to={isHR || isManager ? '/employees' : '/leaves'}
+            className="welcome-action"
+          >
+            {isHR || isManager ? 'Explore employees' : 'View my leaves'}
+            <ArrowRight size={16} />
           </Link>
         </div>
 
@@ -233,7 +262,13 @@ const Dashboard = () => {
         <div className="section-heading">
           <div>
             <h2>Workspace overview</h2>
-            <p>A quick look at your HR operations</p>
+            <p>
+              {isHR
+                ? 'A quick look at your HR operations'
+                : isManager
+                  ? 'A quick look at your team operations'
+                  : 'A quick look at your personal activity'}
+            </p>
           </div>
           <span className="live-indicator">
             <span /> LIVE DATA
@@ -298,7 +333,7 @@ const Dashboard = () => {
           <div className="section-heading">
             <div>
               <h2>Recent activity</h2>
-              <p>Latest workspace records</p>
+              <p>Latest records available to you</p>
             </div>
             <Clock3 size={19} className="activity-heading-icon" />
           </div>
@@ -314,7 +349,10 @@ const Dashboard = () => {
           ) : (
             <div className="activity-list">
               {activity.map((item) => (
-                <div className="activity-item" key={`${item.type}-${item.id}`}>
+                <div
+                  className="activity-item"
+                  key={`${item.type}-${item.id}`}
+                >
                   <div className={`activity-icon activity-${item.type}`}>
                     {item.type === 'leave' && <CalendarDays size={17} />}
                     {item.type === 'announcement' && <Megaphone size={17} />}

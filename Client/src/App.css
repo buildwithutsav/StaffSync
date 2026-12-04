@@ -3547,3 +3547,577 @@ a {
     margin-top: 35px;
   }
 }
+
+/* HR Employee Management */
+.employee-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.employee-add-button,
+.employee-save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: #315b91;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.employee-add-button:hover,
+.employee-save-button:hover {
+  background: #244875;
+}
+
+.employee-form-card {
+  margin-bottom: 24px;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+}
+
+.employee-form-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+.employee-form-heading h2 {
+  margin: 0 0 6px;
+  color: #17243a;
+  font-size: 18px;
+}
+
+.employee-form-heading p {
+  margin: 0;
+  color: #7b8798;
+  font-size: 13px;
+}
+
+.employee-close-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e1e7ef;
+  border-radius: 8px;
+  color: #526782;
+  background: #fff;
+  cursor: pointer;
+}
+
+.employee-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.employee-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #46566d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.employee-form-grid input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
+  outline: none;
+  color: #263b59;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.employee-form-grid input:focus {
+  border-color: #4777b8;
+  box-shadow: 0 0 0 3px rgba(71, 119, 184, 0.1);
+}
+
+.employee-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.employee-cancel-button {
+  padding: 10px 16px;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
+  color: #526782;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.employee-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.employee-form-error {
+  margin: 14px 0 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.employee-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.employee-edit-button,
+.employee-delete-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 9px;
+  border: 1px solid #dfe6ef;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.employee-edit-button {
+  color: #315b91;
+}
+
+.employee-delete-button {
+  color: #b42318;
+}
+
+.employee-edit-button:hover {
+  background: #edf3fb;
+}
+
+.employee-delete-button:hover {
+  background: #fff1f0;
+}
+
+@media (max-width: 900px) {
+  .employee-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .employee-header-actions {
+    flex-wrap: wrap;
+  }
+
+  .employee-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .employee-form-card {
+    padding: 17px;
+  }
+}
+
+
+/* HR Announcement Management */
+.announcement-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.announcement-add-button,
+.announcement-save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  background: #315b91;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.announcement-add-button:hover,
+.announcement-save-button:hover {
+  background: #244875;
+}
+
+.announcement-form-card {
+  margin-bottom: 24px;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+}
+
+.announcement-form-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.announcement-form-heading h2 {
+  margin: 0 0 6px;
+  color: #17243a;
+  font-size: 18px;
+}
+
+.announcement-form-heading p {
+  margin: 0;
+  color: #7b8798;
+  font-size: 13px;
+}
+
+.announcement-close-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e1e7ef;
+  border-radius: 8px;
+  color: #526782;
+  background: #fff;
+  cursor: pointer;
+}
+
+.announcement-form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.announcement-form-card form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #46566d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.announcement-form-card input,
+.announcement-form-card textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
+  outline: none;
+  color: #263b59;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.announcement-form-card input:focus,
+.announcement-form-card textarea:focus {
+  border-color: #4777b8;
+  box-shadow: 0 0 0 3px rgba(71, 119, 184, 0.1);
+}
+
+.announcement-form-card textarea {
+  resize: vertical;
+}
+
+.announcement-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.announcement-cancel-button {
+  padding: 10px 16px;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
+  color: #526782;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.announcement-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.announcement-form-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.announcement-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #edf0f5;
+}
+
+.announcement-edit-button,
+.announcement-delete-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border: 1px solid #dfe6ef;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.announcement-edit-button {
+  color: #315b91;
+}
+
+.announcement-delete-button {
+  color: #b42318;
+}
+
+.announcement-edit-button:hover {
+  background: #edf3fb;
+}
+
+.announcement-delete-button:hover {
+  background: #fff1f0;
+}
+
+@media (max-width: 600px) {
+  .announcement-header-actions {
+    flex-wrap: wrap;
+  }
+
+  .announcement-form-card {
+    padding: 17px;
+  }
+}
+
+
+/* Manager and HR Leave Review Actions */
+.leave-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.leave-approve-button,
+.leave-reject-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 9px;
+  border: 1px solid;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.leave-approve-button {
+  color: #18794e;
+  border-color: #b7e4cc;
+}
+
+.leave-reject-button {
+  color: #b42318;
+  border-color: #f2c5c2;
+}
+
+.leave-approve-button:hover {
+  background: #edf9f1;
+}
+
+.leave-reject-button:hover {
+  background: #fff1f0;
+}
+
+.leave-approve-button:disabled,
+.leave-reject-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.leave-reviewed-label {
+  color: #718096;
+  font-size: 11px;
+}
+
+.error-message {
+  color: #b42318;
+}
+
+@media (max-width: 900px) {
+  .leave-review-actions {
+    min-width: 145px;
+  }
+}
+
+/* HR and Manager Training Management */
+.training-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.training-create-button,
+.training-assign-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  background: #315b91;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.training-create-button:hover,
+.training-assign-button:hover {
+  background: #244875;
+}
+
+.training-create-button:disabled,
+.training-assign-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.training-create-card {
+  margin-bottom: 24px;
+  padding: 24px;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.training-create-card h2 {
+  margin: 0 0 6px;
+  color: #17243a;
+  font-size: 18px;
+}
+
+.training-create-card > p {
+  margin: 0 0 20px;
+  color: #7b8798;
+  font-size: 13px;
+}
+
+.training-create-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.training-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.training-create-card label,
+.training-assignment-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #46566d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.training-create-card input,
+.training-create-card textarea,
+.training-assignment-panel select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
+  outline: none;
+  color: #263b59;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.training-create-card input:focus,
+.training-create-card textarea:focus,
+.training-assignment-panel select:focus {
+  border-color: #4777b8;
+  box-shadow: 0 0 0 3px rgba(71, 119, 184, 0.1);
+}
+
+.training-create-card textarea {
+  resize: vertical;
+}
+
+.training-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.training-cancel-button {
+  padding: 10px 16px;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
+  color: #526782;
+  background: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.training-assignment-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 17px;
+  padding-top: 16px;
+  border-top: 1px solid #edf0f5;
+}
+
+.training-assign-button {
+  align-self: flex-start;
+}
+
+@media (max-width: 600px) {
+  .training-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .training-create-card {
+    padding: 17px;
+  }
+
+  .training-heading-actions {
+    width: 100%;
+  }
+}

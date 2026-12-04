@@ -17,7 +17,12 @@ import { useAuth } from '../context/AuthContext'
 
 const navigation = [
   { title: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
-  { title: 'Employees', path: '/employees', icon: Users },
+  {
+    title: 'Employees',
+    path: '/employees',
+    icon: Users,
+    roles: ['HR', 'Manager'],
+  },
   { title: 'Leave Management', path: '/leaves', icon: CalendarDays },
   { title: 'Attendance', path: '/attendance', icon: ClipboardCheck },
   { title: 'Announcements', path: '/announcements', icon: Megaphone },
@@ -27,6 +32,10 @@ const navigation = [
 export default function DashboardLayout() {
   const { user, logout } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
+
+  const visibleNavigation = navigation.filter(
+    (item) => !item.roles || item.roles.includes(user?.role)
+  )
 
   const initials = (user?.name || 'User')
     .split(' ')
@@ -66,7 +75,7 @@ export default function DashboardLayout() {
         <div className="nav-caption">WORKSPACE</div>
 
         <nav className="app-navigation">
-          {navigation.map(({ title, path, icon: Icon }) => (
+          {visibleNavigation.map(({ title, path, icon: Icon }) => (
             <NavLink
               key={path}
               to={path}

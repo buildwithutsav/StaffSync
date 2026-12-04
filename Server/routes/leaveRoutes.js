@@ -13,7 +13,9 @@ const authorizeRoles = require("../middleware/roleMiddleware");
 
 router.post("/", authMiddleware, applyLeave);
 router.get("/my-leaves", authMiddleware, getMyLeaves);
-router.get("/", authMiddleware, authorizeRoles("HR"), getAllLeaves);
-router.put("/:id/status", authMiddleware, authorizeRoles("HR"), updateLeaveStatus);
+
+// HR and Managers can view and manage all leave applications
+router.get("/", authMiddleware, authorizeRoles("HR", "Manager"), getAllLeaves);
+router.put("/:id/status", authMiddleware, authorizeRoles("HR", "Manager"), updateLeaveStatus);
 
 module.exports = router;
