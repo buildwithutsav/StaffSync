@@ -4,13 +4,16 @@ const router = express.Router();
 const {
   createAnnouncement,
   getAnnouncements,
+  updateAnnouncement,
   deleteAnnouncement
 } = require("../controllers/announcementController");
 
 const authMiddleware = require("../middleware/authMiddleware");
+const authorizeRoles = require("../middleware/roleMiddleware");
 
-router.post("/", authMiddleware, createAnnouncement);
+router.post("/", authMiddleware, authorizeRoles("HR"), createAnnouncement);
 router.get("/", authMiddleware, getAnnouncements);
-router.delete("/:id", authMiddleware, deleteAnnouncement);
+router.put("/:id", authMiddleware, authorizeRoles("HR"), updateAnnouncement);
+router.delete("/:id", authMiddleware, authorizeRoles("HR"), deleteAnnouncement);
 
 module.exports = router;

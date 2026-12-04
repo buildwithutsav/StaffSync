@@ -1,4 +1,5 @@
 const Training = require("../models/Training");
+const User = require("../models/User");
 
 // Create training
 const createTraining = async (req, res) => {
@@ -50,7 +51,9 @@ const registerForTraining = async (req, res) => {
       });
     }
 
-    if (!training.participants.includes(req.user._id)) {
+    if (!training.participants.some(
+      id => id.toString() === req.user._id.toString()
+    )) {
       training.participants.push(req.user._id);
       await training.save();
     }
@@ -68,8 +71,66 @@ const registerForTraining = async (req, res) => {
   }
 };
 
+// Assign employee to training
+const assignTraining = async (req, res) => {
+  try {
+    const { employeeId } = req.body;
+
+    const training = await Training.findById(req.params.id);
+
+    if (!training) {
+      return res.status(404).json({
+        success: false,
+        message: "Training not found"
+      });
+    }
+
+    const employee = await User.findById(employeeId);
+
+    if (!employee) {
+      return res.status(404).json({
+        success: false,
+        message: "Employee not found"
+      });
+    }
+
+    if (employee.role !== "Employee") {
+      return res.status(400).json({
+        success: false,
+        message: "Only employees can be assigned"
+      });
+    }
+
+    const alreadyAssigned = training.participants.some(
+      id => id.toString() === employeeId
+    );
+
+    if (alreadyAssigned) {
+      return res.status(400).json({
+        success: false,
+        message: "Employee is already assigned"
+      });
+    }
+
+    training.participants.push(employeeId);
+    await training.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Employee assigned to training successfully",
+      training
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
 module.exports = {
   createTraining,
   getTrainings,
-  registerForTraining
+  registerForTraining,
+  assignTraining
 };

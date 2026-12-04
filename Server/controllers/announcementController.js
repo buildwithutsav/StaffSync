@@ -45,6 +45,38 @@ const getAnnouncements = async (req, res) => {
   }
 };
 
+// Update announcement
+const updateAnnouncement = async (req, res) => {
+  try {
+    const { title, message } = req.body;
+
+    const announcement = await Announcement.findById(req.params.id);
+
+    if (!announcement) {
+      return res.status(404).json({
+        success: false,
+        message: "Announcement not found"
+      });
+    }
+
+    if (title !== undefined) announcement.title = title;
+    if (message !== undefined) announcement.message = message;
+
+    await announcement.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Announcement updated successfully",
+      announcement
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
 // Delete announcement
 const deleteAnnouncement = async (req, res) => {
   try {
@@ -72,5 +104,6 @@ const deleteAnnouncement = async (req, res) => {
 module.exports = {
   createAnnouncement,
   getAnnouncements,
+  updateAnnouncement,
   deleteAnnouncement
 };

@@ -66,8 +66,48 @@ const getAllAttendance = async (req, res) => {
   }
 };
 
+// Get attendance report
+const getAttendanceReport = async (req, res) => {
+  try {
+    const report = await Attendance.aggregate([
+      {
+        $group: {
+          _id: "$status",
+          count: { $sum: 1 }
+        }
+      }
+    ]);
+
+    const summary = {
+      total: 0,
+      present: 0,
+      absent: 0,
+      halfDay: 0
+    };
+
+    report.forEach((item) => {
+      summary.total += item.count;
+
+      if (item._id === "Present") summary.present = item.count;
+      if (item._id === "Absent") summary.absent = item.count;
+      if (item._id === "Half Day") summary.halfDay = item.count;
+    });
+
+    res.status(200).json({
+      success: true,
+      summary
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
 module.exports = {
   markAttendance,
   getMyAttendance,
-  getAllAttendance
+  getAllAttendance,
+  getAttendanceReport
 };
