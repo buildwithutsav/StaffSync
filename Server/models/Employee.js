@@ -11,6 +11,14 @@ const employeeSchema = new mongoose.Schema({
     required: true,
     unique: true
   },
+  firstName: {
+    type: String,
+    trim: true
+  },
+  lastName: {
+    type: String,
+    trim: true
+  },
   name: {
     type: String,
     required: true
